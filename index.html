@@ -1,51 +1,113 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>معماری راهبردی پژوهشگاه</title>
-    <!-- استفاده از CDNهای پایدار -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/design/css/style.css">
-    <link rel="stylesheet" href="/design/js/main.js">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Dana';
+            src: url('design/font/Dana-Bold.ttf') format('truetype');
+            font-weight: 700 900;
+        }
+        @font-face {
+            font-family: 'Dana';
+            src: url('design/font/Dana-Medium.ttf') format('truetype');
+            font-weight: 100 600;
+        }
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+        }
+        body {
+            font-family: 'Dana', sans-serif;
+            background-color: var(--bg);
+            color: #1e293b;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.1);
+        }
+        .line-vertical {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #2563eb, transparent);
+            margin: 0 auto;
+        }
+        .line-horizontal-dashed {
+            border-top: 2px dashed #cbd5e1;
+            width: 80px;
+        }
+        .modal-active {
+            display: flex !important;
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .en-label {
+            font-family: Arial, sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #2563eb;
+            text-transform: uppercase;
+            font-weight: bold;
+            opacity: 0.7;
+        }
+    </style>
 </head>
-
 <body>
     <canvas id="network-canvas"></canvas>
+
     <div class="max-w-7xl mx-auto px-4 py-12">
-        <!-- تیتر اصلی -->
         <header class="text-center mb-20">
             <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4">ساختار عملیاتی و نقشه راهبردی</h1>
             <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full"></div>
         </header>
 
-        <!-- بخش ریاست و مدیریت -->
         <div class="flex flex-col items-center mb-24">
             <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 relative">
-
-                <!-- مشاور عالی -->
+                
                 <div class="order-3 md:order-1 flex items-center">
-                    <div class="glass-card p-6 w-64 text-center border-r-8 border-blue-600 bg-blue-50/20"
-                        onclick="showData('executive')">
+                    <div class="glass-card p-6 w-56 text-center border-dashed border-2" onclick="showData('advisor')">
                         <span class="en-label">Strategic Advisor</span>
                         <h3 class="text-lg font-bold mt-1">مشاور سرپرست</h3>
                     </div>
+                    <div class="hidden md:block line-horizontal-dashed"></div>
                 </div>
 
-                <!-- سرپرست اصلی -->
                 <div class="order-1 md:order-2 z-10">
-                    <div class="glass-card w-64 h-64 md:w-72 md:h-72 flex flex-col items-center justify-center text-center border-4 border-blue-100 ring-8 ring-blue-50/50"
-                        onclick="showData('chancellor')">
+                    <div class="glass-card w-64 h-64 md:w-72 md:h-72 flex flex-col items-center justify-center text-center border-4 border-blue-100 ring-8 ring-blue-50/50" onclick="showData('chancellor')">
                         <span class="en-label mb-2">Chancellor</span>
                         <h2 class="text-2xl md:text-3xl font-black">سرپرست پژوهشگاه</h2>
                         <div class="h-1 w-12 bg-blue-600 mt-4 rounded-full"></div>
                     </div>
-                </div><!-- تیم اجرایی -->
+                </div>
+
                 <div class="order-2 md:order-3 flex items-center">
-                    <div class="glass-card p-6 w-64 text-center border-r-8 border-blue-600 bg-blue-50/20"
-                        onclick="showData('executive')">
+                    <div class="hidden md:block h-0.5 w-12 bg-blue-300"></div>
+                    <div class="glass-card p-6 w-64 text-center border-r-8 border-blue-600 bg-blue-50/20" onclick="showData('executive')">
                         <span class="en-label">Executive Office</span>
                         <h3 class="text-lg font-bold mt-1 text-blue-900">تیم اجرایی (حوزه ریاست)</h3>
                     </div>
@@ -54,108 +116,162 @@
             <div class="line-vertical mt-6"></div>
         </div>
 
-        <!-- گرید معاونت‌ها -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-20">
-            <!-- پژوهش -->
-            <div class="flex flex-col" style="animation-delay: 0.1s">
+            <div class="flex flex-col">
                 <div class="glass-card p-6 mb-3 border-b-4 border-emerald-500" onclick="showData('research')">
                     <span class="en-label">Research</span>
                     <h4 class="text-xl font-black">پژوهش و محتوا</h4>
                 </div>
                 <div class="space-y-2">
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-emerald-50"
-                        onclick="showData('desks')">میزهای پژوهشی</button>
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-emerald-50"
-                        onclick="showData('scenario')">واحد سناریو</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-emerald-50" onclick="showData('desks')">میزهای پژوهشی</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-emerald-50" onclick="showData('scenario')">واحد سناریو</button>
                 </div>
             </div>
 
-            <!-- رسانه -->
-            <div class="flex flex-col" style="animation-delay: 0.2s">
+            <div class="flex flex-col">
                 <div class="glass-card p-6 mb-3 border-b-4 border-rose-500" onclick="showData('media')">
                     <span class="en-label">Media & Tech</span>
                     <h4 class="text-xl font-black">رسانه و فناوری</h4>
                 </div>
                 <div class="space-y-2">
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-rose-50"
-                        onclick="showData('visual')">تصویر و فیلم</button>
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-rose-50"
-                        onclick="showData('dev')">برنامه‌نویسی</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-rose-50" onclick="showData('visual')">تصویر و فیلم</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-rose-50" onclick="showData('dev')">برنامه‌نویسی</button>
                 </div>
             </div>
 
-            <!-- آموزش -->
-            <div class="flex flex-col" style="animation-delay: 0.3s">
+            <div class="flex flex-col">
                 <div class="glass-card p-6 mb-3 border-b-4 border-indigo-500" onclick="showData('academy')">
                     <span class="en-label">Academy</span>
-                    <h4 class="text-xl font-black text-indigo-900 font-bold">آموزش و آکادمی</h4>
+                    <h4 class="text-xl font-black text-indigo-900">آموزش و آکادمی</h4>
                 </div>
                 <div class="space-y-2">
-                    <button
-                        class="w-full text-right p-3 bg-white/60 rounded-xl text-sm font-bold text-indigo-700 border hover:bg-indigo-50"
-                        onclick="showData('ai')">هوش مصنوعی</button>
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-indigo-50"
-                        onclick="showData('critique')">نقد رسانه</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm font-bold text-indigo-700 border hover:bg-indigo-50" onclick="showData('ai')">هوش مصنوعی</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-indigo-50" onclick="showData('critique')">نقد رسانه</button>
                 </div>
             </div>
 
-            <!-- تعاملات -->
-            <div class="flex flex-col" style="animation-delay: 0.4s">
+            <div class="flex flex-col">
                 <div class="glass-card p-6 mb-3 border-b-4 border-blue-500" onclick="showData('outreach')">
                     <span class="en-label">Outreach</span>
                     <h4 class="text-xl font-black">تعاملات و مشارکت</h4>
                 </div>
                 <div class="space-y-2">
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-blue-50"
-                        onclick="showData('path')">طرح مسیر</button>
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-blue-50"
-                        onclick="showData('intl')">همایش بین‌الملل</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-blue-50" onclick="showData('path')">طرح مسیر</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-blue-50" onclick="showData('intl')">همایش بین‌الملل</button>
                 </div>
             </div>
 
-            <!-- نوآوری -->
-            <div class="flex flex-col" style="animation-delay: 0.5s">
+            <div class="flex flex-col">
                 <div class="glass-card p-6 mb-3 border-b-4 border-amber-500" onclick="showData('innovation')">
                     <span class="en-label">R&D Hub</span>
                     <h4 class="text-xl font-black">R&D و نوآوری</h4>
                 </div>
                 <div class="space-y-2">
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-amber-50"
-                        onclick="showData('ux')">واحد پلتفرم</button>
-                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-amber-90"
-                        onclick="showData('hr')">سرمایه انسانی</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-amber-50" onclick="showData('ux')">واحد پلتفرم</button>
+                    <button class="w-full text-right p-3 bg-white/60 rounded-xl text-sm border hover:bg-amber-50" onclick="showData('hr')">سرمایه انسانی</button>
                 </div>
             </div>
         </div>
 
-        <!-- فوتر توضیحات -->
         <footer class="glass-card p-10 border-t-4 border-blue-600">
             <h3 class="text-2xl font-black mb-6">تبیین راهبردی زنجیره ارزش</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-slate-600 leading-relaxed text-justify">
-                <p>این ساختار عملیاتی بر پایه پویایی و اتصال مستقیم واحدهای پشتیبان به مرکزیت سازمان طراحی شده است. تیم
-                    اجرایی به عنوان دست راست سرپرست، وظیفه تسهیل امور برای معاونت‌های پنج‌گانه تخصصی را بر عهده دارد.
-                </p>
-                <p>تمامی پژوهش‌های انجام شده در میزهای تخصصی، از طریق واحد سناریو به محصولات رسانه‌ای و آموزشی تبدیل شده
-                    و در نهایت از طریق بازوهای تعاملاتی در سطح ملی و بین‌المللی منتشر می‌گردند.</p>
+                <p>این ساختار عملیاتی بر پایه پویایی و اتصال مستقیم واحدهای پشتیبان به مرکزیت سازمان طراحی شده است. تیم اجرایی به عنوان دست راست سرپرست، وظیفه تسهیل امور برای معاونت‌های پنج‌گانه تخصصی را بر عهده دارد.</p>
+                <p>تمامی پژوهش‌های انجام شده در میزهای تخصصی، از طریق واحد سناریو به محصولات رسانه‌ای و آموزشی تبدیل شده و در نهایت از طریق بازوهای تعاملاتی در سطح ملی و بین‌المللی منتشر می‌گردند.</p>
             </div>
         </footer>
     </div>
 
-    <!-- سیستم نمایش جزئیات (Modal) -->
-    <div id="info-modal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 items-center justify-center hidden p-4"
-        onclick="closeModal()">
+    <div id="info-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 items-center justify-center hidden p-4" onclick="closeModal()">
         <div class="glass-card bg-white w-full max-w-2xl p-8 md:p-12" onclick="event.stopPropagation()">
             <div class="flex justify-between items-start mb-6">
                 <div>
                     <span id="m-en" class="en-label text-sm block mb-1"></span>
                     <h3 id="m-fa" class="text-3xl font-black text-slate-900"></h3>
                 </div>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-red-500">&times;</button>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 text-3xl leading-none">&times;</button>
             </div>
             <p id="m-desc" class="text-slate-600 text-lg leading-relaxed text-justify"></p>
         </div>
     </div>
-</body>
 
+    <script>
+        const dataMap = {
+            chancellor: { fa: 'سرپرست پژوهشگاه', en: 'CHANCELLOR', desc: 'عالی‌ترین مقام تصمیم‌گیری سازمان که مسئولیت هدایت راهبردی، تایید نهایی خروجی‌های علمی و رسانه‌ای و برقراری ارتباط با نهادهای عالی حاکمیتی از جمله مرکز ملی فضای مجازی را بر عهده دارد.' },
+            executive: { fa: 'تیم اجرایی (حوزه ریاست)', en: 'EXECUTIVE OFFICE', desc: 'این واحد به عنوان بازوی مستقیم و عملیاتی سرپرست، مدیریت امور جاری، مالی، اداری و لجستیکی را بر عهده دارد تا معاونت‌های تخصصی بدون دغدغه‌های زیرساختی بر مأموریت‌های علمی خود تمرکز کنند.' },
+            advisor: { fa: 'مشاور سرپرست', en: 'STRATEGIC ADVISOR', desc: 'واحدی مستقل و مشورتی که مستقیماً به سرپرست متصل است. وظیفه آن ارائه تحلیل‌های فراجناحی و پایش انطباق عملکرد کلی سازمان با اهداف بلندمدت و استراتژیک است و در سلسله‌مراتب اجرایی دخالتی ندارد.' },
+            research: { fa: 'معاونت پژوهش و محتوا', en: 'RESEARCH & CONTENT', desc: 'هسته علمی سازمان که وظیفه استخراج نیازها، تولید متون علمی و مدیریت دانش را بر عهده دارد. تمامی تولیدات سازمان از این نقطه آغاز می‌شوند.' },
+            media: { fa: 'معاونت رسانه و فناوری', en: 'MEDIA & TECHNOLOGY', desc: 'مسئول تبدیل دانش به هنر. این معاونت با استفاده از ابزارهای تصویر، تدوین و برنامه‌نویسی، مفاهیم پیچیده پژوهشی را برای عموم و نخبگان بصری‌سازی می‌کند.' },
+            academy: { fa: 'معاونت آموزش و آکادمی', en: 'ACADEMY & AI', desc: 'واحد رشد و توسعه که بر حوزه‌های لبه تکنولوژی مثل هوش مصنوعی تمرکز دارد. هدف آن تربیت نیروی انسانی متخصص و نقد علمی فضای رسانه‌ای است.' },
+            outreach: { fa: 'معاونت تعاملات و مشارکت', en: 'GLOBAL OUTREACH', desc: 'پل ارتباطی پژوهشگاه با جامعه طلاب، نخبگان حوزوی و مجامع بین‌المللی. این بخش وظیفه شبکه‌سازی و صدور دستاوردهای سازمان را دارد.' },
+            innovation: { fa: 'معاونت R&D و نوآوری', en: 'INNOVATION HUB', desc: 'واحد تحقیق و توسعه که بر معماری پلتفرم‌های نوین و شناسایی استعدادهای برتر تمرکز دارد تا سازمان همواره در لبه نوآوری باقی بماند.' },
+            ai: { fa: 'دپارتمان هوش مصنوعی', en: 'AI DIVISION', desc: 'تمرکز بر پیاده‌سازی پروژه‌های نوین هوشمند و مدیریت ۵ دپارتمان تخصصی مرتبط با آینده فناوری.' },
+            path: { fa: 'طرح مسیر', en: 'PATH PROJECT', desc: 'سلسله رویدادهای فناوری و سفرهای علمی برای طلاب و نخبگان دینی جهت آشنایی با فضای مجازی و تکنولوژی‌های نوین.' },
+            desks: { fa: 'میزهای پژوهشی', en: 'RESEARCH DESKS', desc: 'میزهای تخصصی پژوهشی که هر کدام بر حوزه مشخصی از دانش تمرکز دارند و خروجی‌های علمی سازمان را تولید می‌کنند.' },
+            scenario: { fa: 'واحد سناریو', en: 'SCENARIO UNIT', desc: 'واحدی که پژوهش‌های خام را به سناریوهای قابل استفاده برای رسانه و آموزش تبدیل می‌کند.' },
+            visual: { fa: 'تصویر و فیلم', en: 'VISUAL & FILM', desc: 'مسئول تولید محتوای بصری، مستند و ویدیویی برای انتشار دستاوردهای پژوهشگاه.' },
+            dev: { fa: 'برنامه‌نویسی', en: 'DEVELOPMENT', desc: 'توسعه پلتفرم‌ها، ابزارهای دیجیتال و زیرساخت‌های فناوری سازمان.' },
+            critique: { fa: 'نقد رسانه', en: 'MEDIA CRITIQUE', desc: 'تحلیل و نقد علمی فضای رسانه‌ای با رویکرد آکادمیک و تخصصی.' },
+            intl: { fa: 'همایش بین‌الملل', en: 'INTERNATIONAL', desc: 'برگزاری و حضور در همایش‌های بین‌المللی برای معرفی دستاوردهای پژوهشگاه.' },
+            ux: { fa: 'واحد پلتفرم', en: 'PLATFORM UNIT', desc: 'طراحی و توسعه پلتفرم‌های نوین با تمرکز بر تجربه کاربری و معماری سیستم.' },
+            hr: { fa: 'سرمایه انسانی', en: 'HUMAN CAPITAL', desc: 'شناسایی، جذب و پرورش استعدادهای برتر برای تقویت ظرفیت سازمان.' }
+        };
+
+        function showData(key) {
+            const item = dataMap[key] || { fa: 'درحال تکمیل', en: 'UPDATING', desc: 'توضیحات این بخش به زودی اضافه خواهد شد.' };
+            document.getElementById('m-fa').innerText = item.fa;
+            document.getElementById('m-en').innerText = item.en;
+            document.getElementById('m-desc').innerText = item.desc;
+            document.getElementById('info-modal').classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').classList.remove('modal-active');
+        }
+
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.1)';
+            ctx.lineWidth = 1;
+
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 200) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init(); animate();
+    </script>
+</body>
 </html>
